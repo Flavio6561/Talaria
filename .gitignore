@@ -1,0 +1,44 @@
+# Ignore personal workspace files in all .idea folders
+**/.idea/workspace.xml
+**/.idea/shelf/
+**/.idea/httpRequests/
+**/.idea/queries/
+**/.idea/dataSources/
+**/.idea/dataSources.local.xml
+**/.idea/libraries/
+.junie/
+
+# Ignore local IDE files, keep shared ones
+**/usage.statistics.xml
+**/compiler.xml
+
+# Keep the root workspace structure
+!/jb-workspace.xml
+!/modules.xml
+!/vcs.xml
+!/inspectionProfiles/
+
+# Compiled class files
+**/out/
+**/target/
+*.class
+
+# Logs
+*.log
+logs
+npm-debug.log*
+
+# Databases
+*.db
+*.sqlite
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build and dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+/.codex

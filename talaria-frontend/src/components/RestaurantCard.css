@@ -1,0 +1,105 @@
+/*
+  RestaurantCard.css — card con effetto flip 3D.
+  Tecnica CSS: la card ha due "facce" (front/back) che si ruotano sull'asse Y.
+  Quando la classe .flipped è attiva, il fronte ruota di -180° e il retro torna a 0°.
+*/
+
+/* Contenitore esterno: definisce la prospettiva 3D e l'altezza fissa */
+.rcard {
+    perspective: 1000px; /* distanza "occhio → schermo" per l'effetto 3D — più alto = meno effetto */
+    height: 190px; /* DEVE essere fissa: fronte e retro si sovrappongono in position:absolute */
+    cursor: pointer;
+    position: relative; /* necessario per i figli in position:absolute */
+}
+
+/* Stili comuni a fronte e retro */
+.rcard-front,
+.rcard-back {
+    position: absolute; /* si sovrappongono nello stesso spazio */
+    inset: 0; /* top:0 right:0 bottom:0 left:0 */
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--secondary);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    backface-visibility: hidden; /* nasconde la faccia quando è "girata" (evita che trasparisca) */
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); /* animazione flip fluida */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    text-align: center;
+    gap: 0.4rem;
+}
+
+/* Retro: parte già ruotato di 180° (non visibile finché non si flippa) */
+.rcard-back {
+    transform: rotateY(180deg); /* inizia "girato" — invisibile finché la card non si flippa */
+    align-items: flex-start; /* testo allineato a sinistra nel retro */
+    text-align: left;
+    background: var(--bg); /* sfondo leggermente diverso per distinguerlo */
+    border-color: var(--accent); /* bordo verde sul retro */
+}
+
+/* Quando .flipped è attivo: fronte ruota "indietro" e retro torna in posizione frontale */
+.rcard.flipped .rcard-front {
+    transform: rotateY(-180deg);
+}
+
+/* fronte sparisce */
+.rcard.flipped .rcard-back {
+    transform: rotateY(0deg);
+}
+
+/* retro appare */
+
+/* Stili dei testi nella card */
+.rcard-icon {
+    font-size: 2rem;
+}
+
+.rcard-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rcard-address {
+    font-size: 0.78rem;
+    color: #888;
+}
+
+.rcard-hint {
+    font-size: 0.72rem;
+    color: #bbb;
+    margin-top: 0.3rem;
+}
+
+/* suggerimento grigio chiaro */
+
+/* Lista dettagli nel retro */
+.rcard-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.3rem;
+    color: #555;
+    width: 100%;
+}
+
+/* Bottone "Vedi menu →": occupa tutta la larghezza, in basso nella card */
+.rcard-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.rcard-btn--secondary {
+    margin-top: 0.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}

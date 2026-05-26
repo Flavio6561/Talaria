@@ -1,0 +1,154 @@
+/*
+  Navbar.css — stili della barra di navigazione superiore.
+  La navbar è sticky (resta in cima durante lo scroll) con effetto vetro sfumato.
+*/
+
+.navbar {
+    position: sticky; /* rimane visibile mentre si scrolla la pagina */
+    top: 0; /* incollata in cima */
+    z-index: 100; /* sopra il contenuto della pagina (ma sotto il PageLoader a 9998) */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* logo a sinistra, info utente a destra */
+    padding: 0 2rem;
+    height: 62px;
+    background: rgba(243, 237, 227, 0.88); /* sfondo semi-trasparente (colore --bg con opacità) */
+    backdrop-filter: blur(14px); /* effetto vetro smerigliato — non funziona su Firefox vecchi */
+    border-bottom: 1px solid var(--secondary); /* linea separatrice sottile */
+}
+
+/* Contenitore logo + nome: cliccabile, apre "/" */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem; /* spazio tra logo e testo */
+    cursor: pointer;
+}
+
+/* Logo PNG: altezza fissa, larghezza automatica per mantenere le proporzioni */
+.navbar-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Simbolo Unicode di fallback se il logo non è disponibile */
+.navbar-logo-fallback {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+/* Nome app "Talaria" — usa Playfair Display per l'eleganza */
+.navbar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+}
+
+/* Contenitore info utente + bottone esci */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Colonna con nome utente sopra e badge ruolo sotto */
+.navbar-user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* allineato a destra */
+    gap: 0.1rem;
+}
+
+.navbar-username {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* Piccola pill verde con il ruolo dell'utente (CLIENTE, RIDER, RISTORANTE) */
+.navbar-role-badge {
+    font-size: 0.72rem;
+    background: rgba(116, 142, 84, 0.12); /* verde oliva trasparente */
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Bottone "Esci" — stile outline che si inverte al hover */
+.navbar-logout {
+    background: none;
+    border: 1.5px solid var(--secondary-dark);
+    color: var(--text);
+    padding: 0.35rem 1rem;
+    border-radius: 20px; /* completamente arrotondato */
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+/* Balance pill shown in navbar for customers */
+.navbar-balance {
+    font-size: 0.72rem;
+    background: rgba(116, 142, 84, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    padding: 0.1rem 0.55rem;
+    border-radius: 10px;
+    letter-spacing: 0.02em;
+}
+
+/* Al hover: sfondo scuro, testo chiaro — effetto "invertito" */
+.navbar-logout:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+/* ── RESPONSIVE — schermi piccoli (telefono) ── */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 1rem; /* meno padding laterale */
+        height: 54px; /* un po' più bassa */
+    }
+
+    .navbar-name {
+        font-size: 1.15rem;
+    }
+
+    /* Su mobile nasconde nome+ruolo per far stare tutto su una riga */
+    .navbar-user-info {
+        display: none;
+    }
+
+    .navbar-logout {
+        padding: 0.3rem 0.75rem;
+        font-size: 0.78rem;
+    }
+}
+
+/* Bottone cambio zona nella Navbar */
+.navbar-zone-btn {
+    background: none;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.navbar-zone-btn:hover {
+    background: var(--accent);
+    color: white;
+}

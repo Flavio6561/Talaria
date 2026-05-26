@@ -1,0 +1,38 @@
+/*
+  MapView.css — stili del componente mappa.
+*/
+
+/* Contenitore esterno: aggiunge bordi arrotondati e ombra alla mappa */
+.map-wrapper {
+    border-radius: var(--radius-lg); /* angoli arrotondati grandi */
+    overflow: hidden; /* nasconde gli angoli del canvas Leaflet che sborderebbero */
+    box-shadow: var(--shadow-lg); /* ombra pronunciata per risaltare dalla pagina */
+    border: 1px solid var(--secondary);
+}
+
+/* Il div dove Leaflet monta la mappa — DEVE avere height esplicita */
+/* Leaflet non funziona con height:auto o height:100% senza un padre con altezza definita */
+.map-container {
+    height: 420px; /* altezza fissa della mappa */
+    width: 100%;
+    background: var(--secondary); /* colore visibile durante il caricamento delle tile */
+}
+
+/* Legenda sotto la mappa con i simboli dei marker */
+.map-legend {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.7rem 1rem;
+    background: var(--white);
+    font-size: 0.82rem;
+    color: #666;
+    border-top: 1px solid var(--secondary); /* linea che separa mappa e legenda */
+}
+
+/* Stile base per tutti i pin (marker emoji) — ombra per risaltare dalla mappa */
+.map-pin {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Nota: .map-pin--rest, .map-pin--cust, .map-pin--rider potrebbero avere stili diversi in futuro */

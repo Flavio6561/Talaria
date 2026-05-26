@@ -1,0 +1,738 @@
+/*
+  Dashboard.css — stili CONDIVISI da tutte e tre le dashboard (cliente, rider, venditore).
+  Importato da CustomerDashboard.jsx, RiderDashboard.jsx e RestaurantDashboard.jsx.
+  Contiene: layout pagina, tabs, griglie, menu, carrello, lista ordini, stats, bottoni.
+*/
+
+/* ── Layout pagina ── */
+/* Contenitore principale: centrato con larghezza massima e padding */
+.dashboard-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+/* Header con saluto e zona attiva */
+.dashboard-header {
+    margin-bottom: 1.8rem;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+.dashboard-zone {
+    font-size: 0.88rem;
+    color: #777;
+}
+
+/* "📍 Zona: Milano" */
+
+/* ── Tab di navigazione interna ── */
+/* Barra orizzontale con le tab — scorribile su mobile per non andare a capo */
+.dashboard-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--secondary); /* linea orizzontale sotto le tab */
+    overflow-x: auto; /* scroll orizzontale su mobile */
+    -webkit-overflow-scrolling: touch; /* scroll fluido su iOS */
+    scrollbar-width: none; /* nasconde la scrollbar su Firefox */
+}
+
+/* Nasconde la scrollbar su Chrome/Safari — le tab restano scorribili ma senza barra visibile */
+.dashboard-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Qty controls in menu and cart ── */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-qty {
+    width: 26px;
+    height: 26px;
+    background: var(--secondary);
+    border: 1px solid var(--secondary-dark);
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-qty:hover {
+    background: var(--secondary-dark);
+}
+
+.qty-num {
+    min-width: 20px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* ── Balance note in cart ── */
+.cart-balance-note {
+    font-size: 0.82rem;
+    color: #666;
+    margin: 0.4rem 0 0.8rem;
+}
+
+.balance-warn {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* ── Wallet tab balance display ── */
+.wallet-balance-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--secondary);
+    margin-bottom: 0.25rem;
+    font-size: 0.92rem;
+}
+
+.wallet-balance-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+}
+
+/* Singola tab: bottone trasparente con underline animato */
+.dash-tab {
+    background: none;
+    border: none;
+    padding: 0.6rem 1.1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #888; /* grigio quando non attiva */
+    border-bottom: 2px solid transparent; /* underline invisibile di default */
+    margin-bottom: -2px; /* fa "sovrascrivere" il border-bottom del contenitore */
+    transition: all var(--transition);
+    white-space: nowrap; /* non va a capo — necessario per lo scroll orizzontale */
+    flex-shrink: 0; /* non si restringe mai */
+}
+
+.dash-tab:hover {
+    color: var(--text);
+}
+
+/* hover: testo scuro */
+/* Tab attiva: testo verde e underline verde */
+.dash-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+/* ── Titoli di sezione ── */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+/* Sottotitoli (es. "Menu") — leggermente più piccoli e grigi */
+.subsection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: #555;
+}
+
+/* ── Griglia ristoranti ── */
+/* Grid responsive: colonne da almeno 240px, poi si allargano */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.8rem;
+}
+
+/* Card ristorante inline (usata come fallback se RestaurantCard non fosse disponibile) */
+.rest-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border: 1.5px solid var(--secondary);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.rest-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.rest-icon {
+    font-size: 1.5rem;
+}
+
+.rest-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.rest-address {
+    font-size: 0.78rem;
+    color: #888;
+}
+
+/* Header del dettaglio ristorante: nome a sinistra, eventuale bottone a destra */
+.rest-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap; /* va a capo se lo spazio non basta */
+    gap: 0.5rem;
+}
+
+/* ── Lista menu del ristorante ── */
+/* Stack verticale di righe menu */
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Singola riga menu: nome + tempo a sinistra, prezzo + bottone + a destra */
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background: var(--white);
+    border: 1px solid var(--secondary);
+    border-radius: var(--radius);
+    gap: 0.5rem;
+}
+
+.menu-item:hover {
+    background: var(--secondary);
+}
+
+/* hover: sfondo grigio chiaro */
+.item-name {
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.item-time {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 0.1rem;
+}
+
+/* "⏱ 15 min" */
+.item-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.item-price {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.rider-location-required-page {
+    max-width: 720px;
+}
+
+.rider-location-required-card {
+    background: var(--white);
+    border: 1.5px solid var(--secondary);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.1rem;
+    box-shadow: var(--shadow);
+}
+
+/* "€9.50" in verde */
+/* Bottone "+" circolare per aggiungere al carrello */
+.btn-add {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50%; /* cerchio perfetto */
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--transition);
+    flex-shrink: 0; /* non si restringe mai */
+}
+
+.btn-add:hover {
+    background: var(--accent-hover);
+}
+
+/* hover: verde più scuro */
+
+.menu-manage-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto auto;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.menu-manage-form input {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--secondary-dark);
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+}
+
+.time-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.6rem;
+    align-items: end;
+    margin-top: 1rem;
+}
+
+.time-form label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 0.3rem;
+}
+
+.time-form input[type="time"] {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid var(--secondary-dark);
+    border-radius: var(--radius);
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    box-sizing: border-box;
+}
+
+.time-form input[type="time"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(116, 142, 84, 0.12);
+}
+
+@media (max-width: 640px) {
+    .time-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Riepilogo carrello ── */
+/* Box bianco con bordo verde — appare quando ci sono prodotti nel carrello */
+.cart-box {
+    background: var(--white);
+    border: 1.5px solid var(--accent); /* bordo verde per distinguerlo dal menu */
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.cart-box h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.8rem;
+}
+
+/* Riga del carrello: nome prodotto × quantità | prezzo | ✕ */
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--secondary); /* separatore tra righe */
+    gap: 0.5rem;
+}
+
+.cart-total {
+    font-size: 0.95rem;
+    margin: 0.8rem 0;
+    text-align: right;
+}
+
+/* "Totale: €24.50" */
+.cart-msg {
+    font-size: 0.83rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+/* feedback ordine */
+/* Bottone ✕ per rimuovere un prodotto dal carrello */
+.cart-remove {
+    background: none;
+    border: none;
+    color: #bbb;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 0;
+    transition: color var(--transition);
+}
+
+.cart-remove:hover {
+    color: var(--danger);
+}
+
+/* hover: rosso — conferma azione distruttiva */
+
+/* ── Lista ordini (storico e ordini disponibili) ── */
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* Singola riga ordine: info a sinistra, azioni a destra */
+.order-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.2rem;
+    background: var(--white);
+    border: 1px solid var(--secondary);
+    border-radius: var(--radius);
+    transition: background var(--transition);
+    gap: 0.5rem;
+    flex-wrap: wrap; /* va a capo su mobile */
+}
+
+.order-row:hover {
+    background: var(--secondary);
+}
+
+/* Variante evidenziata: bordo arancio per ordini urgenti (nuovi ordini per il venditore) */
+.order-row--highlight {
+    border-color: var(--warning);
+    background: #fff8f0;
+}
+
+/* Colonna info ordine a sinistra */
+.order-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.order-id {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* "Ordine #123" */
+.order-date {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 0.1rem;
+}
+
+.order-meta {
+    font-size: 0.78rem;
+    color: #888;
+}
+
+/* info secondarie: ristorante, rider ecc. */
+.order-pay {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.order-code {
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* importo in verde */
+/* Colonna azioni a destra (badge stato, bottoni traccia/conferma ecc.) */
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.order-msg {
+    font-size: 0.82rem;
+    color: var(--accent);
+}
+
+/* feedback inline sull'ordine */
+/* Lista prodotti dell'ordine (mostrata nel venditore per ordini in arrivo) */
+.order-items-preview {
+    margin-top: 0.3rem;
+    padding-left: 1rem;
+    font-size: 0.76rem;
+    color: #888;
+}
+
+/* Messaggio "nessun ordine" quando la lista è vuota */
+.empty-msg {
+    color: #aaa;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* ── Cards statistiche (rider e venditore) ── */
+/* Griglia fissa a 4 colonne per i numeri riassuntivi in cima alla dashboard */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Singola card statistica: numero grande sopra, etichetta sotto */
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.2rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--secondary);
+}
+
+.stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 0.2rem;
+    text-align: center;
+}
+
+/* ── Bottoni di utilità ── */
+
+/* Bottone "← Torna ai ristoranti" — senza bordo, solo testo verde */
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    padding: 0;
+    transition: opacity var(--transition);
+}
+
+.btn-back:hover {
+    opacity: 0.7;
+}
+
+/* Bottone piccolo (es. "Traccia", "Candidati", "Conferma") */
+.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+}
+
+/* Bottone outline verde (alternativo al bottone pieno) */
+.btn-outline {
+    background: none;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-weight: 500;
+}
+
+/* Hover: si riempie di verde — effetto inverso rispetto al riposo */
+.btn-outline:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ── Extra ── */
+
+/* Badge numerico rotondo sulle tab (es. il numero di nuovi ordini) */
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--warning); /* arancio — attira l'attenzione */
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%; /* cerchio */
+    margin-left: 6px;
+    vertical-align: middle; /* allineato verticalmente con il testo della tab */
+}
+
+/* Box riepilogo guadagni/incasso in fondo alle liste storico */
+.earnings-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.2rem;
+    background: rgba(116, 142, 84, 0.08); /* verde molto trasparente */
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.earnings-summary strong {
+    font-size: 1.1rem;
+    color: var(--accent);
+}
+
+/* importo in verde */
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE MOBILE
+   ══════════════════════════════════════════════ */
+
+/* Tablet e telefoni (< 640px) */
+@media (max-width: 640px) {
+    .dashboard-page {
+        padding: 1.25rem 1rem;
+    }
+
+    /* meno padding laterale */
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Griglia ristoranti: 1 sola colonna su mobile */
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stats: 2 colonne invece di 4 — numeri grandi su schermo piccolo */
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .stat-num {
+        font-size: 1.6rem;
+    }
+
+    /* Le azioni dell'ordine vanno su una riga separata, allineate a destra */
+    .order-row {
+        padding: 0.75rem 1rem;
+    }
+
+    .order-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .cart-box {
+        padding: 1rem 1.1rem;
+    }
+
+    .section-title {
+        font-size: 1.15rem;
+    }
+
+    .item-name {
+        font-size: 0.88rem;
+    }
+
+    .menu-manage-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Telefoni piccoli (< 400px) — stats ancora più compatte */
+@media (max-width: 400px) {
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .stat-card {
+        padding: 0.9rem 0.6rem;
+    }
+
+    .stat-num {
+        font-size: 1.4rem;
+    }
+}
+
+/* ── Header meta-row (zona + indirizzo) ── */
+.dashboard-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.3rem;
+}
+
+.dashboard-zone-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.dashboard-zone {
+    font-size: 0.88rem;
+    color: #777;
+    font-weight: 500;
+}
+
+.dashboard-address {
+    font-size: 0.82rem;
+    color: #999;
+}
+
+/* Bottone cambio zona — inline accanto alla città */
+.btn-change-zone {
+    background: none;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.btn-change-zone:hover {
+    background: var(--accent);
+    color: white;
+}

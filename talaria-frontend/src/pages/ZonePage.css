@@ -1,0 +1,312 @@
+/*
+  ZonePage.css — stili della pagina di selezione zona.
+*/
+
+/* Contenitore della pagina: centrato con larghezza massima */
+.zone-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* Header con titolo e descrizione */
+.zone-header {
+    margin-bottom: 2.5rem;
+}
+
+.zone-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.zone-header p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Messaggi di stato */
+.zone-loading, .zone-error {
+    text-align: center;
+    color: #888;
+    margin: 2rem 0;
+}
+
+.zone-error {
+    color: var(--danger);
+}
+
+/* rosso per errori */
+
+/* Griglia delle card zona — si adatta automaticamente alla larghezza disponibile.
+   minmax(160px, 1fr): ogni card è almeno 160px, poi si allarga per riempire lo spazio.
+   auto-fill: aggiunge quante colonne entrano, senza creare colonne vuote. */
+.zone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+/* Card zona: bottone con icona + nome + id, in colonna centrata */
+.zone-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: var(--white);
+    border: 1.5px solid var(--secondary);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--shadow);
+}
+
+/* Hover: bordo verde, si alza di 3px, ombra più pronunciata */
+.zone-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.zone-icon {
+    font-size: 1.8rem;
+}
+
+/* emoji pin */
+.zone-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* "Milano" */
+.zone-id {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+/* "MI" — identificativo */
+
+/* ── RESPONSIVE ── */
+
+/* Tablet e telefoni grandi: griglia fissa a 2 colonne, meno padding */
+@media (max-width: 640px) {
+    .zone-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .zone-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .zone-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .zone-card {
+        padding: 1.2rem 0.8rem;
+    }
+}
+
+/* Telefoni piccoli: una sola colonna per non comprimere troppo le card */
+@media (max-width: 360px) {
+    .zone-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Popup overlay ── */
+.zone-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 1rem;
+}
+
+.zone-popup {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+}
+
+.zone-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.zone-popup-header h2 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.zone-popup-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #888;
+    padding: 0 0.25rem;
+    line-height: 1;
+}
+
+.zone-popup-close:hover {
+    color: var(--danger);
+}
+
+.zone-popup-sub {
+    font-size: 0.83rem;
+    color: #777;
+    margin: 0 0 1.1rem;
+}
+
+.zone-addr-err {
+    font-size: 0.8rem;
+    color: var(--danger);
+    margin: 0.4rem 0 0;
+}
+
+.zone-pin-ok {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin: 0.5rem 0 0;
+    font-weight: 500;
+}
+
+.zone-popup-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.zone-popup-actions .btn-primary {
+    flex: 1;
+}
+
+.zone-popup-actions .btn-outline {
+    flex: 0 0 auto;
+}
+
+/* scale-in animation for popup */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.93);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ── Popup overlay ── */
+.zone-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 1rem;
+}
+
+.zone-popup {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.zone-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.zone-popup-header h2 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.zone-popup-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #888;
+    padding: 0 0.2rem;
+    line-height: 1;
+}
+
+.zone-popup-close:hover {
+    color: var(--danger);
+}
+
+.zone-popup-sub {
+    font-size: 0.83rem;
+    color: #777;
+    margin: 0 0 1rem;
+}
+
+.zone-addr-err {
+    font-size: 0.8rem;
+    color: var(--danger);
+    margin: 0.4rem 0 0;
+}
+
+.zone-pin-ok {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin: 0.5rem 0 0;
+    font-weight: 500;
+}
+
+.zone-popup-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.zone-popup-actions .btn-primary {
+    flex: 1;
+}
+
+.zone-popup-actions .btn-outline {
+    flex: 0 0 auto;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}

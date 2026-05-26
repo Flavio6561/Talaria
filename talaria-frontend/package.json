@@ -1,0 +1,54 @@
+{
+  "name": "talaria",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "talaria": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/icons-material": "9.0.0",
+    "@mui/material": "9.0.0",
+    "@mui/x-data-grid": "9.0.2",
+    "@refinedev/core": "5.0.12",
+    "@refinedev/mui": "8.0.2",
+    "@refinedev/react-router": "2.0.4",
+    "@refinedev/simple-rest": "6.0.1",
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "axios": "1.15.2",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-router-dom": "7.14.2"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.21",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "globals": "17.5.0",
+    "vite": "8.0.10"
+  },
+  "overrides": {
+    "react": "$react",
+    "react-dom": "$react-dom",
+    "@types/react": "$@types/react",
+    "@types/react-dom": "$@types/react-dom",
+    "@mui/material": "$@mui/material",
+    "notistack": {
+      "@mui/material": "$@mui/material",
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "@mui/lab": {
+      "@mui/material": "$@mui/material",
+      "react": "$react",
+      "react-dom": "$react-dom",
+      "@types/react": "$@types/react"
+    }
+  }
+}

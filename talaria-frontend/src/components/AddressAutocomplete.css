@@ -1,0 +1,75 @@
+.autocomplete-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.autocomplete-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.autocomplete-input {
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid var(--secondary-dark);
+    border-radius: var(--radius);
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.autocomplete-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(116, 142, 84, 0.12);
+}
+
+.autocomplete-input--locked {
+    background: var(--secondary);
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.autocomplete-loading {
+    font-size: 0.75rem;
+    color: #aaa;
+    padding: 0.2rem 0;
+}
+
+/* Dropdown — reso come portale nel <body>, position:absolute rispetto al body */
+.autocomplete-list {
+    background: var(--white, #fff);
+    border: 1.5px solid var(--secondary-dark, #ccc);
+    border-radius: var(--radius, 8px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 99999;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.autocomplete-item {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.82rem;
+    color: var(--text, #222);
+    cursor: pointer;
+    border-bottom: 0.5px solid var(--secondary, #eee);
+    line-height: 1.45;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background: var(--secondary, #f5f5f5);
+}

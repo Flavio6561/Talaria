@@ -1,0 +1,189 @@
+/*
+  index.css — stili GLOBALI applicati a tutta l'app.
+  Importato una volta sola in main.jsx.
+  Contiene: font, variabili CSS, reset, animazioni, classi utility responsive.
+*/
+
+/* Carica i font da Google Fonts:
+   - Playfair Display: usato per titoli (h1, h2, h3) — stile elegante/editoriale
+   - Inter: usato per tutto il testo normale — leggibile e moderno */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ─────────────────────────────────────────────
+   Variabili CSS globali — la "palette" del progetto.
+   Per cambiare un colore basta modificarlo qui,
+   si aggiorna ovunque nell'app in automatico.
+   ───────────────────────────────────────────── */
+:root {
+    --bg: #F3EDE3; /* sfondo principale: beige caldo */
+    --text: #1C1C1C; /* testo principale: quasi nero */
+    --accent: #748E54; /* colore principale del brand: verde oliva */
+    --accent-hover: #5d7242; /* versione più scura dell'accent per hover */
+    --secondary: #E7E1D8; /* sfondo secondario: beige leggermente più scuro */
+    --secondary-dark: #d4cdc2; /* bordi e separatori */
+    --white: #FFFFFF; /* bianco puro — usato per le card */
+    --danger: #C0392B; /* rosso errori */
+    --warning: #E67E22; /* arancio avvisi */
+    --success: #748E54; /* verde successo (stesso dell'accent) */
+    --radius: 12px; /* border-radius standard per elementi piccoli */
+    --radius-lg: 20px; /* border-radius grande per card e modal */
+    --shadow: 0 4px 24px rgba(28, 28, 28, 0.08); /* ombra leggera */
+    --shadow-lg: 0 8px 40px rgba(28, 28, 28, 0.14); /* ombra pronunciata */
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* transizione fluida standard */
+}
+
+/* Reset universale: rimuove margin/padding di default da tutti gli elementi */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* html: scroll fluido e height:100% per far funzionare min-height:100dvh nelle pagine */
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+/* body: stile base del testo, sfondo, anti-aliasing e comportamento touch */
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* testo più nitido su macOS/iOS */
+    touch-action: manipulation; /* previene lo zoom accidentale con doppio tap su iOS */
+}
+
+/* Tutti i titoli usano Playfair Display con kerning leggermente negativo */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.02em;
+}
+
+/* ─────────────────────────────────────────────
+   Animazioni keyframe riutilizzabili.
+   Si applicano tramite le classi utility qui sotto.
+   ───────────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/* fadeIn: sale dal basso con fade — usato per elementi che appaiono alla prima render */
+
+@keyframes fadeInFast {
+    from {
+        opacity: 0
+    }
+    to {
+        opacity: 1
+    }
+}
+
+/* fadeInFast: solo fade, nessun movimento — per elementi che devono apparire subito */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(32px)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/* slideUp: sale di più (32px) — per sezioni intere o modali */
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95)
+    }
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+/* scaleIn: appare ingrandendosi leggermente — per card e modal */
+
+/* Classi utility per applicare le animazioni direttamente nell'HTML */
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.fade-in-fast {
+    animation: fadeInFast 0.3s ease both;
+}
+
+.slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.scale-in {
+    animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* .stagger — applicato a un contenitore, fa partire i figli in sequenza ritardata.
+   Es: <div className="stagger"> → ogni figlio appare 50ms dopo il precedente.
+   Funziona solo se i figli hanno anche una classe .fade-in (o simile). */
+.stagger > *:nth-child(1) {
+    animation-delay: 0.05s
+}
+
+.stagger > *:nth-child(2) {
+    animation-delay: 0.10s
+}
+
+.stagger > *:nth-child(3) {
+    animation-delay: 0.15s
+}
+
+.stagger > *:nth-child(4) {
+    animation-delay: 0.20s
+}
+
+.stagger > *:nth-child(5) {
+    animation-delay: 0.25s
+}
+
+.stagger > *:nth-child(6) {
+    animation-delay: 0.30s
+}
+
+/* Scrollbar personalizzata (solo webkit: Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 6px
+}
+
+/* larghezza della scrollbar */
+::-webkit-scrollbar-track {
+    background: var(--secondary)
+}
+
+/* sfondo del binario */
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 3px
+}
+
+/* la parte trascinabile */
+
+/* ─────────────────────────────────────────────
+   Responsive globale — su schermi piccoli
+   il testo si riduce di 1px per stare meglio.
+   ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+    body {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WebApiServer" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="main.java.org.talaria.frontend_api.WebApiServer" />
+    <module name="talaria-backend" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/talaria-backend" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="main.java.org.talaria.backend.frontend_api.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

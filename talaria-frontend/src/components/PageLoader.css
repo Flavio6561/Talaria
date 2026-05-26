@@ -1,0 +1,94 @@
+/*
+  PageLoader.css — overlay di caricamento fullscreen.
+  Si sovrappone a tutto il contenuto della pagina durante le chiamate API.
+*/
+
+/* Overlay: copre tutto lo schermo con posizione fixed */
+.page-loader {
+    position: fixed; /* fixed: rimane in posizione anche durante lo scroll */
+    inset: 0; /* shorthand per top:0 right:0 bottom:0 left:0 */
+    z-index: 9998; /* sopra tutto tranne elementi con z-index maggiore */
+    background: rgba(243, 237, 227, 0.75); /* --bg con opacità 75%: semi-trasparente */
+    backdrop-filter: blur(4px); /* sfuma leggermente il contenuto sotto */
+    display: flex;
+    align-items: center; /* centra verticalmente */
+    justify-content: center; /* centra orizzontalmente */
+    animation: fadeInFast 0.2s ease both; /* appare con fade veloce — fadeInFast definito in index.css */
+}
+
+/* Contenitore del logo + barra + testo — stack verticale centrato */
+.page-loader__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem; /* spazio tra logo, barra e testo */
+}
+
+/* Logo: dimensione fissa, animazione pulsante */
+.page-loader__logo {
+    height: 48px;
+    width: auto;
+    animation: pulse-logo 1.2s ease-in-out infinite; /* pulsa continuamente */
+}
+
+/* Simbolo ✦ di fallback con la stessa animazione del logo */
+.page-loader__fallback {
+    font-size: 2rem;
+    color: var(--accent);
+    animation: pulse-logo 1.2s ease-in-out infinite;
+}
+
+/* Keyframe: il logo si rimpicciolisce e diventa più trasparente al 50% del ciclo */
+@keyframes pulse-logo {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.92);
+    }
+}
+
+/* Contenitore della barra di progresso */
+.page-loader__bar {
+    width: 160px; /* larghezza totale della barra */
+    height: 3px; /* sottile */
+    background: var(--secondary); /* sfondo grigio chiaro */
+    border-radius: 2px;
+    overflow: hidden; /* taglia la parte della fill che esce dai bordi */
+}
+
+/* La parte colorata che scorre dentro la barra */
+.page-loader__bar-fill {
+    height: 100%;
+    background: var(--accent); /* verde oliva */
+    border-radius: 2px;
+    animation: bar-slide 1s ease-in-out infinite; /* scorre da sinistra a destra */
+}
+
+/* Keyframe: la fill parte da larghezza 0 a sinistra, cresce, poi scompare a destra */
+@keyframes bar-slide {
+    0% {
+        width: 0;
+        margin-left: 0;
+    }
+    /* parte invisibile da sinistra */
+    50% {
+        width: 60%;
+        margin-left: 20%;
+    }
+    /* al centro, 60% di larghezza */
+    100% {
+        width: 0;
+        margin-left: 100%;
+    }
+    /* scompare fuori a destra */
+}
+
+/* Testo "Caricamento..." sotto la barra */
+.page-loader__text {
+    font-size: 0.78rem;
+    color: #aaa; /* grigio chiaro, non intrusivo */
+    font-family: 'Inter', sans-serif;
+}
